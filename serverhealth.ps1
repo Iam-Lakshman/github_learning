@@ -1,9 +1,7 @@
 # Server Health Check - Version 2
 
 $Servers = @(
-    "localhost",
-    "CA2SSOCAPP01Q",
-    "CA2SADDSDADM03P"
+    "localhost"
 )
 
 foreach ($Server in $Servers) {
