@@ -1,12 +1,19 @@
-# Simple Server Health Check
+# Server Health Check - Version 2
 
-$Server = "localhost"
+$Servers = @(
+    "localhost",
+    "CA2SSOCAPP01Q",
+    "CA2SADDSDADM03P"
+)
 
-Write-Host "Checking server: $Server"
+foreach ($Server in $Servers) {
 
-if (Test-Connection -ComputerName $Server -Count 1 -Quiet) {
-    Write-Host "$Server is reachable" -ForegroundColor Green
-}
-else {
-    Write-Host "$Server is not reachable" -ForegroundColor Red
+    Write-Host "Checking server: $Server"
+
+    if (Test-Connection -ComputerName $Server -Count 1 -Quiet) {
+        Write-Host "$Server is reachable" -ForegroundColor Green
+    }
+    else {
+        Write-Host "$Server is not reachable" -ForegroundColor Red
+    }
 }
