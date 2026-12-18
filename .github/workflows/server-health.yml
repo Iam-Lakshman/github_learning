@@ -1,0 +1,17 @@
+name: Server Health Check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  server-health:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Execute PowerShell Script
+        shell: pwsh
+        run: |
+          ./serverhealth.ps1
